@@ -1,0 +1,292 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  color: #34241c;
+  background: #fff8ef;
+  font:
+    550 15px "Manrope Variable",
+    sans-serif;
+}
+header {
+  height: max(680px, 100svh);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #ffeddd;
+}
+.sky,
+.dust {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.sky {
+  background: url(/orbit.webp) 76% center/cover no-repeat;
+}
+.dust i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: white;
+  box-shadow: 0 0 6px 1px gold;
+  border-radius: 50%;
+  animation: rise 9s infinite ease-in-out;
+}
+@keyframes rise {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(20px, -75px);
+  }
+}
+nav,
+.brand,
+.cta,
+summary {
+  display: flex;
+  align-items: center;
+}
+nav {
+  padding: 3vh 6%;
+  gap: 3vw;
+  font-weight: 700;
+  background: linear-gradient(#fff4e6aa, transparent);
+}
+.brand {
+  margin-right: auto;
+  gap: 10px;
+  font:
+    600 26px "Cormorant Garamond Variable",
+    serif;
+  letter-spacing: 0.12em;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: 0.25s;
+}
+a:hover {
+  color: #975912;
+}
+.outline,
+.cta {
+  border: 1px solid;
+  border-radius: 40px;
+  padding: 12px 23px;
+}
+.outline {
+  background: #fff4e580;
+}
+.intro {
+  position: absolute;
+  left: 8%;
+  top: 26%;
+}
+small {
+  font-size: 11px;
+  letter-spacing: 0.23em;
+  text-transform: uppercase;
+  color: #83551e;
+  font-weight: 800;
+}
+.intro small:before {
+  content: "✦ ─── ";
+  font-size: 14px;
+}
+h1,
+h2,
+summary {
+  font:
+    500 clamp(58px, 7vw, 130px)/1 "Cormorant Garamond Variable",
+    serif;
+  letter-spacing: -0.05em;
+  margin: 20px 0;
+}
+h1 {
+  font-size: min(10.4vw, 18vh);
+  margin-left: -0.045em;
+  background: linear-gradient(120deg, #402515, #986122 60%, #65411d);
+  background-clip: text;
+  color: transparent;
+}
+p {
+  font-size: clamp(16px, 1.35vw, 23px);
+  line-height: 1.65;
+}
+.cta {
+  margin-top: 30px;
+  width: fit-content;
+  background: #39281e;
+  color: white;
+  gap: 25px;
+  padding: 15px 26px;
+}
+.cta span {
+  font-size: 20px;
+}
+.cta:hover,
+.outline:hover {
+  background: #825019;
+  color: white;
+  transform: translateY(-3px);
+}
+section,
+footer {
+  padding: 8vw 10%;
+}
+h2 {
+  margin-bottom: 4vw;
+}
+details {
+  border-top: 1px solid #d7c3ac;
+}
+summary {
+  cursor: pointer;
+  font-size: clamp(28px, 3.4vw, 65px);
+  gap: 3vw;
+  list-style: none;
+  letter-spacing: -0.03em;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary:hover,
+details[open] summary {
+  color: #87571e;
+}
+b,
+summary:after {
+  font: 600 14px "Manrope Variable";
+  letter-spacing: 0;
+  margin-left: auto;
+}
+summary:after {
+  content: "+";
+  margin-left: 0;
+  font-size: 24px;
+}
+details[open] summary:after {
+  content: "−";
+}
+article {
+  margin: 0 0 40px calc(3vw + 18px);
+  max-width: 640px;
+  color: #69513f;
+}
+article a,
+footer a {
+  display: inline-block;
+  margin: 20px 4vw 0 0;
+  border-bottom: 1px solid;
+  padding-bottom: 6px;
+  font-weight: 750;
+}
+#about {
+  background:
+    radial-gradient(ellipse at bottom right, #85562955, transparent 65%),
+    #241d1a;
+  color: #ffefdb;
+}
+#about small,
+strong {
+  color: #ebc78f;
+}
+#about p {
+  max-width: 700px;
+}
+footer {
+  background:
+    linear-gradient(90deg, #fff5eb 30%, transparent),
+    url(/orbit.webp) center/cover;
+}
+@media (max-aspect-ratio: 4/3) {
+  .sky {
+    background-size: cover;
+    background-position: 78%;
+  }
+  .intro {
+    left: 5%;
+    background: radial-gradient(closest-side, #ffeedfd9, transparent);
+  }
+}
+@media (max-width: 760px), (max-aspect-ratio: 5/4) {
+  header {
+    height: max(780px, 100svh);
+  }
+  .sky {
+    top: 45%;
+    background-position: 91% center;
+    mask-image: linear-gradient(transparent, #000 16%);
+  }
+  nav {
+    font-size: 13px;
+    gap: 4vw;
+    padding: 20px 5%;
+  }
+  .brand {
+    font-size: 19px;
+    gap: 3px;
+  }
+  .brand svg {
+    width: 32px;
+  }
+  .outline {
+    padding: 8px 12px;
+  }
+  .intro {
+    top: 14%;
+    left: 6%;
+  }
+  h1 {
+    font-size: min(19vw, 11vh);
+    margin: 12px 0;
+  }
+  .intro p {
+    font-size: clamp(14px, 3.8vw, 20px);
+  }
+  .cta {
+    margin-top: 16px;
+    padding: 10px 19px;
+    font-size: 14px;
+  }
+  section,
+  footer {
+    padding: 65px 6%;
+  }
+  small {
+    font-size: 9px;
+  }
+  b {
+    display: none;
+  }
+  summary:after {
+    margin-left: auto;
+  }
+  article {
+    margin-left: 0;
+  }
+  footer {
+    background: #fff0df;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .dust {
+    display: none;
+  }
+  a {
+    transition: none;
+  }
+}
